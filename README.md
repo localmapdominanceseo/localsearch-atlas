@@ -2,6 +2,16 @@
 
 **Evidence-first search architecture analysis for service-area and multi-location websites.**
 
+[![Tests](https://github.com/localmapdominanceseo/localsearch-atlas/actions/workflows/ci.yml/badge.svg)](https://github.com/localmapdominanceseo/localsearch-atlas/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
+
+![Illustrated preview of the actual synthetic roofing audit: five pages, five declared service-location pairs, two covered pairs, and two high-priority findings](docs/assets/audit-preview.png)
+
+*Report preview based on the reproducible synthetic fixture. This is an explanatory graphic, not a browser screenshot or client outcome.*
+
+**Explore the evidence:** [HTML demo report source](docs/index.html) · [JSON output](docs/audit.json) · [Coverage CSV](docs/matrix.csv) · [Findings CSV](docs/findings.csv) · [Changelog](CHANGELOG.md)
+
 LocalSearch Atlas turns a declared business service-area plan and a bounded website crawl into a coverage matrix, an observed page inventory, and actionable technical findings. Built for local SEO specialists, agencies, developers and multi-location teams.
 
 Unlike a generic site score, Atlas reports the URL, observed evidence, and review action for each finding. It never predicts a search ranking or automatically recommends generating city pages.
