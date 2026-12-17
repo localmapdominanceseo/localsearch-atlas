@@ -16,6 +16,10 @@ LocalSearch Atlas turns a declared business service-area plan and a bounded webs
 
 Unlike a generic site score, Atlas reports the URL, observed evidence, and review action for each finding. It never predicts a search ranking or automatically recommends generating city pages.
 
+## Web application (v0.2.0)
+
+The server-backed [web application](web/README.md) adds a live audit form, streamed progress, coverage and technical findings, evidence-driven reporting, and HTML/CSV/JSON downloads. It uses a bounded Cloudflare Worker and a D1 quota database. The public deployment is not yet verified; use the deployment guide to run it on your own Cloudflare account.
+
 ## Quick start
 
 Python 3.10+; no third-party runtime dependencies or paid APIs.

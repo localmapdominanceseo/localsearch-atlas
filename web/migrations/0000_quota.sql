@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS audit_quota (
+  quota_key TEXT PRIMARY KEY NOT NULL,
+  expires_at INTEGER NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0
+);

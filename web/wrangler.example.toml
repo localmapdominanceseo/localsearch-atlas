@@ -1,0 +1,9 @@
+name = "localsearch-atlas"
+main = "worker/index.js"
+compatibility_date = "2026-12-17"
+compatibility_flags = ["global_fetch_strictly_public"]
+[[d1_databases]]
+binding = "DB"
+database_name = "atlas-quotas"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"

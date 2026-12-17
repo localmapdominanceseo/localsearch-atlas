@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 — web application
+
+- Added server-backed web audit with real streamed crawl progress, explicit service–location coverage and downloadable HTML, CSV and JSON results.
+- Added public-host validation, D1 quotas, bounded robots/sitemap crawling, timeout and response-size protections.
+- Added nine web runtime tests, including a streamed API integration test with controlled HTTP fixtures.
+- Managed hosting publication attempted but not yet verified. See the web deployment guide.
+
 ## v0.1.0 — 2026-12-17
 
 Initial public source release.
