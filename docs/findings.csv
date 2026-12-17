@@ -1,0 +1,8 @@
+code,severity,url,evidence,action,confidence
+NO_OBSERVED_INLINKS,review,https://example.test/allen/roof-repair/,Zero links from successfully fetched indexable pages,Check navigation and crawl coverage,heuristic
+CANONICAL_ALTERNATE,review,https://example.test/frisco/roof-repair/,https://example.test/plano/roof-repair/,Verify whether alternate canonical is intentional,observed
+ENTITY_PHONE_MISMATCH,high,https://example.test/frisco/roof-repair/,Observed 214-555-0199; expected 214-555-0100,Verify actual business telephone; correct inconsistent data,observed
+NOINDEX,high,https://example.test/plano/roof-inspection/,noindex,Confirm indexability intent,observed
+COVERAGE_REVIEW,review,,"Plano / Roof Inspection: 1 candidates, 0 self-canonical indexable candidates",Inspect matching pages and intended coverage,heuristic
+COVERAGE_REVIEW,review,,"Frisco / Roof Repair: 1 candidates, 0 self-canonical indexable candidates",Inspect matching pages and intended coverage,heuristic
+COVERAGE_NOT_OBSERVED,review,,"Frisco / Roof Inspection: no matching title, H1 or URL signals",Review existing site structure and business needs; do not create a page automatically,heuristic

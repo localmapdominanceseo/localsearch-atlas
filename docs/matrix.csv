@@ -1,0 +1,6 @@
+location,service,state,urls,viable_urls
+Plano,Roof Repair,covered,https://example.test/plano/roof-repair/,https://example.test/plano/roof-repair/
+Plano,Roof Inspection,review,https://example.test/plano/roof-inspection/,
+Frisco,Roof Repair,review,https://example.test/frisco/roof-repair/,
+Frisco,Roof Inspection,not_observed,,
+Allen,Roof Repair,covered,https://example.test/allen/roof-repair/,https://example.test/allen/roof-repair/

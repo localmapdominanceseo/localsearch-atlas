@@ -1,0 +1,6 @@
+{
+  "business": {"name": "Example Roofing Co", "telephone": "214-555-0100"},
+  "locations": {"Plano": [], "Frisco": [], "Allen": []},
+  "services": {"Roof Repair": ["roof repairs"], "Roof Inspection": ["roof inspections"]},
+  "coverage": [["Plano","Roof Repair"], ["Plano","Roof Inspection"], ["Frisco","Roof Repair"], ["Frisco","Roof Inspection"], ["Allen","Roof Repair"]]
+}

@@ -1,0 +1,293 @@
+{
+  "version": "0.1.0",
+  "source": "Local HTML fixture (synthetic/demo)",
+  "complete": false,
+  "summary": {
+    "pages": 5,
+    "coverage_pairs": 5,
+    "covered": 2,
+    "not_observed": 1,
+    "review": 2,
+    "high_findings": 2
+  },
+  "matrix": [
+    {
+      "location": "Plano",
+      "service": "Roof Repair",
+      "state": "covered",
+      "urls": [
+        "https://example.test/plano/roof-repair/"
+      ],
+      "viable_urls": [
+        "https://example.test/plano/roof-repair/"
+      ]
+    },
+    {
+      "location": "Plano",
+      "service": "Roof Inspection",
+      "state": "review",
+      "urls": [
+        "https://example.test/plano/roof-inspection/"
+      ],
+      "viable_urls": []
+    },
+    {
+      "location": "Frisco",
+      "service": "Roof Repair",
+      "state": "review",
+      "urls": [
+        "https://example.test/frisco/roof-repair/"
+      ],
+      "viable_urls": []
+    },
+    {
+      "location": "Frisco",
+      "service": "Roof Inspection",
+      "state": "not_observed",
+      "urls": [],
+      "viable_urls": []
+    },
+    {
+      "location": "Allen",
+      "service": "Roof Repair",
+      "state": "covered",
+      "urls": [
+        "https://example.test/allen/roof-repair/"
+      ],
+      "viable_urls": [
+        "https://example.test/allen/roof-repair/"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "code": "NO_OBSERVED_INLINKS",
+      "severity": "review",
+      "url": "https://example.test/allen/roof-repair/",
+      "evidence": "Zero links from successfully fetched indexable pages",
+      "action": "Check navigation and crawl coverage",
+      "confidence": "heuristic"
+    },
+    {
+      "code": "CANONICAL_ALTERNATE",
+      "severity": "review",
+      "url": "https://example.test/frisco/roof-repair/",
+      "evidence": "https://example.test/plano/roof-repair/",
+      "action": "Verify whether alternate canonical is intentional",
+      "confidence": "observed"
+    },
+    {
+      "code": "ENTITY_PHONE_MISMATCH",
+      "severity": "high",
+      "url": "https://example.test/frisco/roof-repair/",
+      "evidence": "Observed 214-555-0199; expected 214-555-0100",
+      "action": "Verify actual business telephone; correct inconsistent data",
+      "confidence": "observed"
+    },
+    {
+      "code": "NOINDEX",
+      "severity": "high",
+      "url": "https://example.test/plano/roof-inspection/",
+      "evidence": "noindex",
+      "action": "Confirm indexability intent",
+      "confidence": "observed"
+    },
+    {
+      "code": "COVERAGE_REVIEW",
+      "severity": "review",
+      "url": "",
+      "evidence": "Plano / Roof Inspection: 1 candidates, 0 self-canonical indexable candidates",
+      "action": "Inspect matching pages and intended coverage",
+      "confidence": "heuristic"
+    },
+    {
+      "code": "COVERAGE_REVIEW",
+      "severity": "review",
+      "url": "",
+      "evidence": "Frisco / Roof Repair: 1 candidates, 0 self-canonical indexable candidates",
+      "action": "Inspect matching pages and intended coverage",
+      "confidence": "heuristic"
+    },
+    {
+      "code": "COVERAGE_NOT_OBSERVED",
+      "severity": "review",
+      "url": "",
+      "evidence": "Frisco / Roof Inspection: no matching title, H1 or URL signals",
+      "action": "Review existing site structure and business needs; do not create a page automatically",
+      "confidence": "heuristic"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://example.test/",
+      "status": 200,
+      "final_url": "https://example.test/",
+      "title": "Example Roofing Co",
+      "h1": [
+        "Home"
+      ],
+      "canonical": [
+        "https://example.test/"
+      ],
+      "robots": " index,follow ",
+      "body": null,
+      "links": [
+        "https://example.test/frisco/roof-repair/",
+        "https://example.test/plano/roof-inspection/",
+        "https://example.test/plano/roof-repair/"
+      ],
+      "entities": [],
+      "schema_errors": 0,
+      "blocked": false,
+      "error": "",
+      "locations": [],
+      "services": [],
+      "indexable": true,
+      "inlinks": 3
+    },
+    {
+      "url": "https://example.test/allen/roof-repair/",
+      "status": 200,
+      "final_url": "https://example.test/allen/roof-repair/",
+      "title": "Roof Repair in Allen",
+      "h1": [
+        "Roof Repair Allen"
+      ],
+      "canonical": [
+        "https://example.test/allen/roof-repair/"
+      ],
+      "robots": " index,follow ",
+      "body": null,
+      "links": [
+        "https://example.test/"
+      ],
+      "entities": [
+        {
+          "@context": "https://schema.org",
+          "@type": "RoofingContractor",
+          "name": "Example Roofing Co",
+          "telephone": "214-555-0100"
+        }
+      ],
+      "schema_errors": 0,
+      "blocked": false,
+      "error": "",
+      "locations": [
+        "Allen"
+      ],
+      "services": [
+        "Roof Repair"
+      ],
+      "indexable": true,
+      "inlinks": 0
+    },
+    {
+      "url": "https://example.test/frisco/roof-repair/",
+      "status": 200,
+      "final_url": "https://example.test/frisco/roof-repair/",
+      "title": "Roof Repair in Frisco",
+      "h1": [
+        "Roof Repair Frisco"
+      ],
+      "canonical": [
+        "https://example.test/plano/roof-repair/"
+      ],
+      "robots": " index,follow ",
+      "body": null,
+      "links": [
+        "https://example.test/"
+      ],
+      "entities": [
+        {
+          "@context": "https://schema.org",
+          "@type": "RoofingContractor",
+          "name": "Example Roofing Co",
+          "telephone": "214-555-0199"
+        }
+      ],
+      "schema_errors": 0,
+      "blocked": false,
+      "error": "",
+      "locations": [
+        "Frisco"
+      ],
+      "services": [
+        "Roof Repair"
+      ],
+      "indexable": true,
+      "inlinks": 1
+    },
+    {
+      "url": "https://example.test/plano/roof-inspection/",
+      "status": 200,
+      "final_url": "https://example.test/plano/roof-inspection/",
+      "title": "Roof Inspection in Plano",
+      "h1": [
+        "Roof Inspection Plano"
+      ],
+      "canonical": [
+        "https://example.test/plano/roof-inspection/"
+      ],
+      "robots": " noindex ",
+      "body": null,
+      "links": [
+        "https://example.test/"
+      ],
+      "entities": [
+        {
+          "@context": "https://schema.org",
+          "@type": "RoofingContractor",
+          "name": "Example Roofing Co",
+          "telephone": "214-555-0100"
+        }
+      ],
+      "schema_errors": 0,
+      "blocked": false,
+      "error": "",
+      "locations": [
+        "Plano"
+      ],
+      "services": [
+        "Roof Inspection"
+      ],
+      "indexable": false,
+      "inlinks": 1
+    },
+    {
+      "url": "https://example.test/plano/roof-repair/",
+      "status": 200,
+      "final_url": "https://example.test/plano/roof-repair/",
+      "title": "Roof Repair in Plano",
+      "h1": [
+        "Roof Repair Plano"
+      ],
+      "canonical": [
+        "https://example.test/plano/roof-repair/"
+      ],
+      "robots": " index,follow ",
+      "body": null,
+      "links": [
+        "https://example.test/"
+      ],
+      "entities": [
+        {
+          "@context": "https://schema.org",
+          "@type": "RoofingContractor",
+          "name": "Example Roofing Co",
+          "telephone": "214-555-0100"
+        }
+      ],
+      "schema_errors": 0,
+      "blocked": false,
+      "error": "",
+      "locations": [
+        "Plano"
+      ],
+      "services": [
+        "Roof Repair"
+      ],
+      "indexable": true,
+      "inlinks": 1
+    }
+  ]
+}
