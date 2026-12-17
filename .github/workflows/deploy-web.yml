@@ -1,0 +1,48 @@
+name: Deploy web application
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-web-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the web application
+        run: npm test
+      - name: Install deployment CLI
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Configure D1 binding
+        env:
+          ATLAS_D1_DATABASE_ID: ${{ secrets.ATLAS_D1_DATABASE_ID }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, uuid
+          raw = os.environ.get("ATLAS_D1_DATABASE_ID", "")
+          try:
+              value = str(uuid.UUID(raw))
+          except ValueError:
+              raise SystemExit("Set the ATLAS_D1_DATABASE_ID repository secret to your D1 database UUID.")
+          path = pathlib.Path("wrangler.example.toml")
+          pathlib.Path("wrangler.toml").write_text(path.read_text().replace("REPLACE_WITH_YOUR_D1_DATABASE_ID", value))
+          PY
+      - name: Migrate D1 and deploy Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CI: 'true'
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo "Configure Cloudflare credentials as repository secrets."; exit 1; }
+          npx wrangler d1 migrations apply DB --remote
+          npx wrangler deploy

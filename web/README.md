@@ -32,6 +32,16 @@ npm run deploy
 
 The deploy command returns your hosted URL. Open it, enter an authorized HTTPS site, select legitimate scope, and run an audit. Validate the /health endpoint and a real authorized crawl before announcing the deployment publicly. Do not claim a hosted URL until the deployment succeeds.
 
+## Deploy from GitHub Actions
+
+Create a D1 database in your Cloudflare account, then configure these repository **Actions secrets** (never commit their values or share them in chat):
+
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN` (scope to the intended account, Workers Scripts and D1 edit permissions)
+- `ATLAS_D1_DATABASE_ID`
+
+Open Actions → Deploy web application → Run workflow on main. The workflow is manual only, runs the web tests, applies D1 migrations, and deploys the Worker. Find the returned public URL in its deployment log. See [Cloudflare's official CI/CD guide](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/). Configure a spending cap and verify the live audit before public promotion.
+
 ## Hosted safety controls and limits
 
 - HTTPS public DNS hostnames only; IP literals, private/reserved names, credentials, custom ports, and self-host requests rejected.
